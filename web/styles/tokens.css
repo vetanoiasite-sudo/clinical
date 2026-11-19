@@ -1,0 +1,142 @@
+/* ============================================================================
+   Design Tokens — Hospital Clinical ("النبض الهادئ" / Calm Pulse)
+   Warm ink + cream base with a single deliberate gold accent, used sparingly
+   (primary buttons, the active sidebar item, avatars, the dashboard hero
+   card, focus glows) so it stays a signature rather than wallpaper. Replaces
+   the old flat teal/blue-white "canvas" palette end to end.
+   Light-only on purpose: no dark variant was designed.
+   ========================================================================= */
+:root {
+  /* ---- Base palette ---- */
+  --ink: #11210D;
+  --ink-soft: #6B7A74;
+  --bg: #FBF8F2;
+  --surface: #FFFFFF;
+  --line: #ECE6D8;
+  --placeholder: #AFA998;
+
+  /* Brand (dark, so it stays legible as text AND as a filled background) */
+  --primary: #1B4D3E;
+  --primary-hover: #143A2F;
+  --primary-ink: #FFFFFF;
+  --primary-soft: #E7F0EA;
+
+  /* Accent — the one bold, warm signature colour. Backgrounds + icons only,
+     always paired with dark ink text/borders, never used as text-on-light. */
+  --accent: #E0AC3F;
+  --accent-hover: #C9962E;
+  --accent-soft: #FBF1DD;
+  --accent-ink: #11210D;
+
+  --green-500: #2F7A42;
+  --green-100: #E7F0EA;
+  --red-500: #C0392B;
+  --amber-500: #B9790A;
+  --gray-400: var(--ink-soft);
+
+  /* Specialty colour-coding — muted, editorial tones (not candy pastels). */
+  --spec-internal-bg: #EAF6C9; --spec-internal-ink: #45600F;
+  --spec-pediatrics-bg: #FBEFD9; --spec-pediatrics-ink: #8A5A14;
+  --spec-dermatology-bg: #FBE4E1; --spec-dermatology-ink: #9A3F33;
+  --spec-general-bg: #E3E8EC; --spec-general-ink: #3C4F62;
+  --spec-violet-bg: #F1E6EF; --spec-violet-ink: #6E3F67;
+
+  /* ---- Semantic tokens (consumed by components/ui/* and globals.css) ---- */
+  --text-heading: var(--ink);
+  --text-body: var(--ink-soft);
+  --text-muted: var(--ink-soft);
+  --text-on-brand: var(--primary-ink);
+  --text-on-accent: var(--accent-ink);
+  --text-on-danger: #ffffff;
+  --text-on-success: #ffffff;
+
+  --bg-page: var(--bg);
+  --bg-surface: var(--surface);
+  --bg-surface-hover: #F6F2E6;
+  --bg-subtle: #F2EEE3;
+
+  --border-base: var(--line);
+  --border-width: 1px;
+
+  --color-brand: var(--primary);
+  --color-brand-hover: var(--primary-hover);
+  --color-brand-softer: var(--primary-soft);
+  --color-brand-subtle-border: #CFE3D6;
+  --color-navy: var(--primary);
+  --color-navy-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: #2F7A42;
+  --color-success-soft: #EAF6C9;
+  --color-danger: #C0392B;
+  --color-danger-soft: #FBE4E1;
+  --color-warning: #B9790A;
+  --color-warning-soft: #FBEFD9;
+  --danger-hover: #A5321F;
+
+  --badge-green-bg: #EAF6C9; --badge-green-fg: #3C5A0E;
+  --badge-red-bg: #FBE4E1; --badge-red-fg: #9A3F33;
+  --badge-amber-bg: #FBEFD9; --badge-amber-fg: #8A5A14;
+  --badge-orange-bg: #FBEFD9; --badge-orange-fg: #8A5A14;
+  --badge-blue-bg: var(--primary-soft); --badge-blue-fg: var(--primary);
+  --badge-gray-bg: #F2EEE3; --badge-gray-fg: var(--ink-soft);
+  --badge-rose-bg: #FBE4E1; --badge-rose-fg: #9A3F33;
+
+  /* Dark ink sidebar — the one dramatic surface in an otherwise light app. */
+  --nav-bg: #0E1A17;
+  --nav-text: rgba(255,255,255,0.62);
+  --nav-text-hover: #FFFFFF;
+  --nav-muted: rgba(255,255,255,0.45);
+  --nav-hover-bg: rgba(255,255,255,0.08);
+  --nav-border: rgba(255,255,255,0.08);
+  --nav-active-bg: var(--accent);
+  --nav-active-text: var(--accent-ink);
+  --nav-wordmark: #FFFFFF;
+  --nav-wordmark-dot: var(--accent);
+
+  --table-stripe: #FAF8F2;
+  --skeleton-from: #F2EEE3;
+  --skeleton-to: #ECE6D8;
+  --scroll-fade: rgba(17,33,13,0.08);
+  --backdrop: rgba(14,26,23,0.5);
+
+  --excel-bg: #107c41; --excel-bg-hover: #0e6b38; --excel-text: #ffffff;
+  --report-bg: var(--primary); --report-bg-hover: var(--primary-hover); --report-text: #ffffff;
+  --btn-success-bg: #2F7A42; --btn-success-bg-hover: #256236;
+  --btn-warning-bg: #FBEFD9; --btn-warning-bg-hover: #F5E2BC; --btn-warning-text: #8A5A14;
+
+  --focus-ring-color: var(--primary);
+  --focus-ring-offset: 2px;
+  /* Soft, warm-tinted elevation — a deliberate step up from the old flat,
+     shadow-less canvas. Cards carry a hairline border AND a gentle lift. */
+  --shadow-sm: 0 1px 2px rgba(17,33,13,0.05);
+  --shadow-base: 0 16px 32px rgba(17,33,13,0.10);
+  --shadow-lg: var(--shadow-dialog);
+  --shadow-focus: 0 0 0 3px rgba(224,172,63,0.32);
+  --shadow-dialog: 0 24px 48px rgba(17,33,13,0.14);
+  --shadow-login: 0 26px 50px rgba(17,33,13,0.16);
+
+  --font-bold: 700; --font-semibold: 600; --font-medium: 500; --font-extrabold: 800;
+  --font-cairo: "Cairo"; --font-mono: ui-monospace, monospace;
+
+  --text-xs: 12px; --text-sm: 13px; --text-base: 14px; --text-lg: 16px;
+  --text-xl: 18px; --text-2xl: 20px; --text-3xl: 24px; --text-4xl: 32px;
+  --leading-5: 20px;
+
+  --space-1: 4px; --space-1-5: 6px; --space-2: 8px; --space-2-5: 10px;
+  --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
+  --space-8: 32px; --space-12: 48px; --space-16: 64px;
+
+  --radius-sm: 10px; --radius-base: 12px; --radius-lg: 18px; --radius-full: 24px;
+  --radius-input: 12px; --radius-card: 18px; --radius-dialog: 20px;
+  --radius-pill: 999px; --radius-pill-sm: 18px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 140ms; --dur-menu: 160ms; --dur-modal: 200ms; --dur-drawer: 260ms; --dur-lift: 220ms;
+
+  --sidebar-width: 224px;
+  --topbar-height: 60px;
+  --z-sidebar: 40; --z-topbar: 30; --z-dialog: 100; --z-toast: 200;
+}

@@ -1,0 +1,9 @@
+export * as doctorScheduleService from "./doctorSchedule";
+export * as roomsService from "./rooms";
+export * as specialtiesService from "./specialties";
+export * as doctorsService from "./doctors";
+export * as patientsService from "./patients";
+export * as reservationsService from "./reservations";
+export * as treasuryService from "./treasury";
+export * as ticketsService from "./tickets";
+export * as reportsService from "./reports";

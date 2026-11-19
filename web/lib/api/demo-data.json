@@ -1,0 +1,333 @@
+{
+  "/Medical/DoctorRoom/GetRoomsWithSchedule": {
+    "Result": true,
+    "Errors": [],
+    "Data": {
+      "Rooms": [
+        {
+          "Id": 1,
+          "Name": "Room 1",
+          "Schedules": [
+            {
+              "Id": 101, "DoctorId": 11, "DoctorName": "Dr. Ahmed Hassan",
+              "SpecialityId": 1, "SpecialityName": "باطنة",
+              "DoctorStatusId": 1, "DoctorStatusName": "Active",
+              "WeekdayId": 1, "WeekdayName": "Sunday", "HoldQuantity": 2,
+              "Capacity": 20, "ExaminationPrice": 300, "consultationPrice": 150,
+              "PercentageTypeId": 1, "PercentageTypeName": "Fixed",
+              "IntervalFrom": "09:00:00", "IntervalTo": "11:00:00",
+              "StartDate": "2026-11-01", "EndDate": "2027-11-01"
+            }
+          ]
+        },
+        {
+          "Id": 2,
+          "Name": "Room 2",
+          "Schedules": [
+            {
+              "Id": 102, "DoctorId": 12, "DoctorName": "Dr. Mona Khalil",
+              "SpecialityId": 2, "SpecialityName": "أطفال",
+              "DoctorStatusId": 1, "DoctorStatusName": "Active",
+              "WeekdayId": 1, "WeekdayName": "Sunday", "HoldQuantity": 1,
+              "Capacity": 15, "ExaminationPrice": 250, "consultationPrice": 120,
+              "PercentageTypeId": 1, "PercentageTypeName": "Fixed",
+              "IntervalFrom": "10:00:00", "IntervalTo": "11:30:00",
+              "StartDate": "2026-11-01", "EndDate": "2027-11-01"
+            }
+          ]
+        },
+        {
+          "Id": 3,
+          "Name": "Room 3",
+          "Schedules": [
+            {
+              "Id": 103, "DoctorId": 13, "DoctorName": "Dr. Sara Fathy",
+              "SpecialityId": 3, "SpecialityName": "جلدية",
+              "DoctorStatusId": 2, "DoctorStatusName": "On Leave",
+              "WeekdayId": 1, "WeekdayName": "Sunday", "HoldQuantity": 0,
+              "Capacity": 10, "ExaminationPrice": 350, "consultationPrice": 180,
+              "PercentageTypeId": 2, "PercentageTypeName": "Percentage",
+              "IntervalFrom": "12:00:00", "IntervalTo": "13:00:00",
+              "StartDate": "2026-11-01", "EndDate": "2027-11-01"
+            }
+          ]
+        }
+      ]
+    },
+    "PaginationHeader": { "CurrentPage": 1, "ItemsPerPage": 50, "TotalItems": 3, "TotalPages": 1 }
+  },
+
+  "/Medical/GetDoctorScheduleListGroupedByDoctorName": {
+    "Result": true,
+    "Errors": [],
+    "Data": {
+      "DoctorList": [
+        {
+          "DoctorName": "Dr. Ahmed Hassan",
+          "DoctorScheduleList": [
+            {
+              "ID": 101, "DoctorID": 11, "DoctorName": "Dr. Ahmed Hassan",
+              "SpecialityID": 1, "SpecialityName": "باطنة",
+              "DoctorStatusId": 1, "DoctorStatusName": "Active",
+              "RoomId": 1, "RoomName": "Room 1", "WeekDayID": 1, "WeekDayName": "Sunday", "HoldQuantity": 2,
+              "Capacity": 20, "ExaminationPrice": 300, "ConsultationPrice": 150,
+              "IntervalFrom": "09:00:00", "IntervalTo": "11:00:00",
+              "StartDate": "2026-11-01", "EndDate": "2027-11-01"
+            }
+          ]
+        },
+        {
+          "DoctorName": "Dr. Mona Khalil",
+          "DoctorScheduleList": [
+            {
+              "ID": 102, "DoctorID": 12, "DoctorName": "Dr. Mona Khalil",
+              "SpecialityID": 2, "SpecialityName": "أطفال",
+              "DoctorStatusId": 1, "DoctorStatusName": "Active",
+              "RoomId": 2, "RoomName": "Room 2", "WeekDayID": 1, "WeekDayName": "Sunday", "HoldQuantity": 1,
+              "Capacity": 15, "ExaminationPrice": 250, "ConsultationPrice": 120,
+              "IntervalFrom": "10:00:00", "IntervalTo": "13:00:00",
+              "StartDate": "2026-11-01", "EndDate": "2027-11-01"
+            }
+          ]
+        },
+        {
+          "DoctorName": "Dr. Sara Fathy",
+          "DoctorScheduleList": [
+            {
+              "ID": 103, "DoctorID": 13, "DoctorName": "Dr. Sara Fathy",
+              "SpecialityID": 3, "SpecialityName": "جلدية",
+              "DoctorStatusId": 1, "DoctorStatusName": "Active",
+              "RoomId": 3, "RoomName": "Room 3", "WeekDayID": 1, "WeekDayName": "Sunday", "HoldQuantity": 0,
+              "Capacity": 10, "ExaminationPrice": 350, "ConsultationPrice": 180,
+              "IntervalFrom": "12:00:00", "IntervalTo": "13:30:00",
+              "StartDate": "2026-11-01", "EndDate": "2027-11-01"
+            }
+          ]
+        }
+      ]
+    }
+  },
+
+  "/Medical/DoctorRoom/GetDoctorRoomList": {
+    "Result": true,
+    "Errors": [],
+    "Data": {
+      "DoctorRoomsList": [
+        { "Id": 1, "Name": "Room 1", "Active": true },
+        { "Id": 2, "Name": "Room 2", "Active": true },
+        { "Id": 3, "Name": "Room 3", "Active": false }
+      ]
+    }
+  },
+
+  "/Medical/GetDoctorSchedulePerWeek": {
+    "Result": true,
+    "Errors": [],
+    "Data": [
+      {
+        "DoctorName": "Dr. Ahmed Hassan",
+        "DoctorSpecialityID": 1, "DoctorSpecialityName": "باطنة",
+        "schedulaDaysList": [
+          { "DayDate": "2026-11-08", "ScheduleList": [{ "ID": 201, "IntervalFrom": "09:00:00", "IntervalTo": "11:00:00" }] },
+          { "DayDate": "2026-11-09", "ScheduleList": [] },
+          { "DayDate": "2026-11-10", "ScheduleList": [{ "ID": 202, "IntervalFrom": "09:00:00", "IntervalTo": "11:00:00" }] },
+          { "DayDate": "2026-11-11", "ScheduleList": [] },
+          { "DayDate": "2026-11-12", "ScheduleList": [{ "ID": 203, "IntervalFrom": "09:00:00", "IntervalTo": "11:00:00" }] },
+          { "DayDate": "2026-11-13", "ScheduleList": [] },
+          { "DayDate": "2026-11-14", "ScheduleList": [] }
+        ]
+      },
+      {
+        "DoctorName": "Dr. Mona Khalil",
+        "DoctorSpecialityID": 2, "DoctorSpecialityName": "أطفال",
+        "schedulaDaysList": [
+          { "DayDate": "2026-11-08", "ScheduleList": [] },
+          { "DayDate": "2026-11-09", "ScheduleList": [{ "ID": 204, "IntervalFrom": "10:00:00", "IntervalTo": "13:00:00" }] },
+          { "DayDate": "2026-11-10", "ScheduleList": [] },
+          { "DayDate": "2026-11-11", "ScheduleList": [{ "ID": 205, "IntervalFrom": "10:00:00", "IntervalTo": "13:00:00" }] },
+          { "DayDate": "2026-11-12", "ScheduleList": [] },
+          { "DayDate": "2026-11-13", "ScheduleList": [] },
+          { "DayDate": "2026-11-14", "ScheduleList": [] }
+        ]
+      },
+      {
+        "DoctorName": "Dr. Sara Fathy",
+        "DoctorSpecialityID": 3, "DoctorSpecialityName": "جلدية",
+        "schedulaDaysList": [
+          { "DayDate": "2026-11-08", "ScheduleList": [{ "ID": 206, "IntervalFrom": "12:00:00", "IntervalTo": "14:00:00" }] },
+          { "DayDate": "2026-11-09", "ScheduleList": [] },
+          { "DayDate": "2026-11-10", "ScheduleList": [] },
+          { "DayDate": "2026-11-11", "ScheduleList": [] },
+          { "DayDate": "2026-11-12", "ScheduleList": [{ "ID": 207, "IntervalFrom": "12:00:00", "IntervalTo": "14:00:00" }] },
+          { "DayDate": "2026-11-13", "ScheduleList": [] },
+          { "DayDate": "2026-11-14", "ScheduleList": [] }
+        ]
+      }
+    ]
+  },
+
+  "/Medical/GetMedicalDashboard": {
+    "Result": true, "Errors": [],
+    "Data": { "Day": { "Count": 12, "Sum": 3600 }, "Month": { "Count": 210, "Sum": 58500 }, "Year": { "Count": 1840, "Sum": 512000 }, "Duration": { "Count": 12, "Sum": 3600 } }
+  },
+  "/Medical/GetTopDoctors": {
+    "Result": true, "Errors": [],
+    "Data": [
+      { "Name": "Dr. Ahmed Hassan", "Count": 42, "Sum": 12600 },
+      { "Name": "Dr. Mona Khalil", "Count": 35, "Sum": 9800 }
+    ]
+  },
+  "/Medical/GetMedicalByCategories": {
+    "Result": true, "Errors": [],
+    "Data": { "InternalTicketDepartmentList": [
+      { "Name": "باطنة", "Count": 42, "Sum": 12600, "GroupedById": 1, "DoctorsOfDepartmentList": [
+        { "DoctorName": "Dr. Ahmed Hassan", "DoctorId": 11, "TotalSum": 12600, "TicketsCount": 42, "PatientsCount": 31 }
+      ] },
+      { "Name": "أطفال", "Count": 35, "Sum": 9800, "GroupedById": 2, "DoctorsOfDepartmentList": [
+        { "DoctorName": "Dr. Mona Khalil", "DoctorId": 12, "TotalSum": 9800, "TicketsCount": 35, "PatientsCount": 27 }
+      ] },
+      { "Name": "جلدية", "Count": 18, "Sum": 5400, "GroupedById": 3, "DoctorsOfDepartmentList": [
+        { "DoctorName": "Dr. Sara Fathy", "DoctorId": 13, "TotalSum": 5400, "TicketsCount": 18, "PatientsCount": 14 }
+      ] }
+    ] }
+  },
+  "/Medical/GetSalesOfferListForMedical": {
+    "Result": true, "Errors": [],
+    "SalesOfferList": {
+      "TotalOffersCount": "4", "TotalOffersPrice": "970",
+      "SalesOfferList": [
+        { "Id": 1024, "OfferSerial": "1024", "CreatedBy": 11, "CreatorName": "Ahmed Hassan", "ClientName": "Khaled Mostafa", "DoctorName": "Dr. Ahmed Hassan", "OfferAmount": 300, "Status": "completed", "CreationDate": "2026-11-11" },
+        { "Id": 1023, "OfferSerial": "1023", "CreatedBy": 12, "CreatorName": "Mona Khalil", "ClientName": "Salma Adel", "DoctorName": "Dr. Mona Khalil", "OfferAmount": 120, "Status": "completed", "CreationDate": "2026-11-11" },
+        { "Id": 1022, "OfferSerial": "1022", "CreatedBy": 13, "CreatorName": "Sara Fathy", "ClientName": "Youssef Ali", "DoctorName": "Dr. Sara Fathy", "OfferAmount": 250, "Status": "pending", "CreationDate": "2026-11-10" },
+        { "Id": 1021, "OfferSerial": "1021", "CreatedBy": 11, "CreatorName": "Ahmed Hassan", "ClientName": "Nourhan Tarek", "DoctorName": "Dr. Ahmed Hassan", "OfferAmount": 300, "Status": "cancelled", "CreationDate": "2026-11-10" }
+      ]
+    },
+    "PaginationHeader": { "CurrentPage": 1, "ItemsPerPage": 20, "TotalItems": 4, "TotalPages": 1 }
+  },
+  "/Medical/GetSalesOfferForStoreExcel": {
+    "Result": true, "Errors": [],
+    "Data": "/demo-assets/sample-report.xlsx"
+  },
+  "/Medical/GetSalesOfferForStoreForAllUsersPDF": {
+    "Result": true, "Errors": [],
+    "Data": "/demo-assets/sample-report.pdf"
+  },
+
+  "/Medical/GetMedicalDailyTreasuryBalance": {
+    "Result": true, "Errors": [],
+    "Data": { "Id": 501, "PosNumberId": 1, "PosNumberName": "POS 1", "IsOpeningBalance": true, "OpeningBalance": 500, "ClosingBalance": null, "TotalReceipts": 1350, "ReservationAmount": 1200, "Difference": null, "CreatedByName": "Ahmed Hassan", "CreationDate": "2026-11-12", "ClosingDate": null }
+  },
+  "/Medical/GetAllMedicalDailyTreasuryBalance": {
+    "Result": true, "Errors": [],
+    "Data": [
+      { "Id": 501, "PosNumberId": 1, "PosNumberName": "POS 1", "IsOpeningBalance": true, "OpeningBalance": 500, "ClosingBalance": null, "TotalReceipts": 1350, "ReservationAmount": 1200, "Difference": null, "CreatedByName": "Ahmed Hassan", "CreationDate": "2026-11-12", "ClosingDate": null },
+      { "Id": 499, "PosNumberId": 1, "PosNumberName": "POS 1", "IsOpeningBalance": false, "OpeningBalance": 400, "ClosingBalance": 1850, "TotalReceipts": 1450, "ReservationAmount": 1300, "Difference": 0, "CreatedByName": "Ahmed Hassan", "CreationDate": "2026-11-10", "ClosingDate": "2026-11-10" },
+      { "Id": 497, "PosNumberId": 1, "PosNumberName": "POS 1", "IsOpeningBalance": false, "OpeningBalance": 300, "ClosingBalance": 1720, "TotalReceipts": 1420, "ReservationAmount": 1280, "Difference": 0, "CreatedByName": "Mona Khalil", "CreationDate": "2026-11-09", "ClosingDate": "2026-11-09" }
+    ],
+    "PaginationHeader": { "CurrentPage": 1, "ItemsPerPage": 20, "TotalItems": 3, "TotalPages": 1 }
+  },
+  "/Medical/GetPosNumberDDL": {
+    "Result": true, "Errors": [],
+    "Data": [{ "ID": 1, "Name": "POS 1" }]
+  },
+  "/HR/Branch/GetBranchesList": {
+    "Result": true, "Errors": [],
+    "DDLList": [
+      { "ID": 1, "Name": "Main Branch" },
+      { "ID": 2, "Name": "Smouha" },
+      { "ID": 3, "Name": "Sidi Gaber" }
+    ]
+  },
+  "/HrUser/GetHrUserListDDl": {
+    "Result": true, "Errors": [],
+    "Data": { "HrUserLists": [
+      { "Id": 11, "Name": "Dr. Ahmed Hassan", "ImgPath": "" },
+      { "Id": 12, "Name": "Dr. Mona Khalil", "ImgPath": "" },
+      { "Id": 13, "Name": "Dr. Sara Fathy", "ImgPath": "" }
+    ] },
+    "PaginationHeader": { "CurrentPage": 1, "ItemsPerPage": 20, "TotalItems": 3, "TotalPages": 1 }
+  },
+  "/Client/GetClientList": {
+    "Result": true, "Errors": [],
+    "DDLList": [
+      { "ID": 201, "Name": "Khaled Mostafa" },
+      { "ID": 202, "Name": "Salma Adel" },
+      { "ID": 203, "Name": "Youssef Ali" },
+      { "ID": 204, "Name": "Nourhan Tarek" }
+    ]
+  },
+  "/Medical/GetListOfSerialReserved": {
+    "Result": true, "Errors": [],
+    "Data": [1, 3]
+  },
+  "/Medical/GetMedicalReservationList": {
+    "Result": true, "Errors": [],
+    "Data": { "MedicalReservationList": [
+      { "ID": 301, "DoctorID": 11, "DoctorName": "Dr. Ahmed Hassan", "Serial": 2, "PatientID": 201, "PatientName": "Khaled Mostafa", "ReservationDate": "2026-11-10", "PatientTypeID": 1, "SpecialtyID": 1, "Active": true },
+      { "ID": 302, "DoctorID": 11, "DoctorName": "Dr. Ahmed Hassan", "Serial": 4, "PatientID": 204, "PatientName": "Nourhan Tarek", "ReservationDate": "2026-11-12", "PatientTypeID": 1, "SpecialtyID": 1, "Active": true }
+    ] },
+    "PaginationHeader": { "CurrentPage": 1, "ItemsPerPage": 20, "TotalItems": 2, "TotalPages": 1 }
+  },
+  "/Medical/GetDoctorScheduleList": {
+    "Result": true, "Errors": [],
+    "Data": { "DoctorScheduleDTO": [
+      { "ID": 102, "DoctorID": 12, "DoctorName": "Dr. Mona Khalil", "Capacity": 15, "IntervalFrom": "10:00:00", "IntervalTo": "13:00:00", "ConsultationPrice": 120, "StatusID": 1, "StatusName": "Active", "StartDate": "2026-11-01", "EndDate": "2027-11-01", "RoomId": 2, "PercentageTypeID": 1, "PercentageTypeName": "Fixed", "ExaminationPrice": 250, "SpecialityID": 1, "SpecialityName": "باطنة", "WeekDayID": 1, "WeekDayName": "Sunday", "HoldQuantity": 1 }
+    ] },
+    "PaginationHeader": { "CurrentPage": 1, "ItemsPerPage": 50, "TotalItems": 1, "TotalPages": 1 }
+  },
+  "/Medical/GetPaymentMethodDDL": {
+    "Result": true, "Errors": [],
+    "DDLList": [
+      { "ID": 1, "Name": "Visa" },
+      { "ID": 2, "Name": "Cash" }
+    ]
+  },
+  "/Medical/GetPatientTypeDDl": {
+    "Result": true, "Errors": [],
+    "DDLList": [
+      { "ID": 1, "Name": "Adult" },
+      { "ID": 2, "Name": "Child" }
+    ]
+  },
+  "/api/Country/Nationality": {
+    "Result": true, "Errors": [],
+    "Data": [
+      { "Id": 1, "Nationality1": "Egyptian" },
+      { "Id": 2, "Nationality1": "Saudi" },
+      { "Id": 3, "Nationality1": "Emirati" }
+    ]
+  },
+  "/Medical/GetSpecialityListForDoctorSchedule": {
+    "Result": true, "Errors": [],
+    "DDLList": [
+      { "ID": 1, "Name": "باطنة" },
+      { "ID": 2, "Name": "أطفال" },
+      { "ID": 3, "Name": "جلدية" }
+    ]
+  },
+  "/Medical/GetPercentageTypeListForDoctorSchedule": {
+    "Result": true, "Errors": [],
+    "DDLList": [
+      { "ID": 1, "Name": "Fixed" },
+      { "ID": 2, "Name": "Percentage" }
+    ]
+  },
+  "/Medical/GetDoctorSchedulestatus": {
+    "Result": true, "Errors": [],
+    "DDLList": [
+      { "ID": 1, "Name": "Active" },
+      { "ID": 2, "Name": "On Leave" },
+      { "ID": 3, "Name": "Inactive" }
+    ]
+  },
+  "/Medical/GetWeekDaysListForDoctorSchedule": {
+    "Result": true, "Errors": [],
+    "DDLList": [
+      { "ID": 1, "Name": "Sunday" },
+      { "ID": 2, "Name": "Monday" },
+      { "ID": 3, "Name": "Tuesday" },
+      { "ID": 4, "Name": "Wednesday" },
+      { "ID": 5, "Name": "Thursday" }
+    ]
+  }
+}

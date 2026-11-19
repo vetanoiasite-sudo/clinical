@@ -1,0 +1,19 @@
+# .NET
+**/bin/
+**/obj/
+*.user
+.vs/
+
+# Node
+**/node_modules/
+web/dist/
+web/.env*
+!web/.env.example
+
+# generated report exports (runtime output, not source)
+api/NewGarasClinicalAPI/wwwroot/exports/*
+!api/NewGarasClinicalAPI/wwwroot/exports/.gitkeep
+
+# OS / editor
+.DS_Store
+*.swp

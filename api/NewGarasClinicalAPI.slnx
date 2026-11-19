@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="NewGarasClinical.Domain/NewGarasClinical.Domain.csproj" />
+  <Project Path="NewGarasClinical.Infrastructure/NewGarasClinical.Infrastructure.csproj" />
+  <Project Path="NewGarasClinicalAPI/NewGarasClinicalAPI.csproj" />
+</Solution>
