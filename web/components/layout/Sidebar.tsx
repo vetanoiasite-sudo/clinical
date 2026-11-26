@@ -1,5 +1,6 @@
 "use client";
 
+import Logo from "@/components/ui/Logo";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useLocale } from "@/contexts/LocaleContext";
@@ -100,7 +101,10 @@ export default function Sidebar({ open = false, onClose }: { open?: boolean; onC
   return (
     <aside className={`sidebar${open ? " open" : ""}`} aria-label={t("appName")}>
       <div className="sidebar-brand">
-        <span className="wordmark">{t("appNameMark")}<span>.</span></span>
+        <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <Logo size={32} />
+          <span className="wordmark">{t("appNameMark")}<span>.</span></span>
+        </span>
         <button className="icon-btn sidebar-close" aria-label={t("action.close")} onClick={onClose}>
           <IconX />
         </button>

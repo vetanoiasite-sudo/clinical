@@ -18,8 +18,8 @@ export function dir(locale: Locale): "rtl" | "ltr" {
 type Dict = Record<string, string>;
 
 const ar: Dict = {
-  appName: "جراس كلينيكال",
-  appNameMark: "جراس",
+  appName: "جرس كلينيكال",
+  appNameMark: "جرس",
   appNameSuffix: "كلينيكال",
   appTagline: "نظام إدارة العيادات والحجوزات",
 

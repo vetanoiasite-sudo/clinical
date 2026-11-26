@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BellGlyph } from "@/components/ui/Logo";
 import { useNavigate } from "react-router-dom";
 import { useLocale } from "@/contexts/LocaleContext";
 import { useAuth } from "@/contexts/AuthContext";
@@ -45,9 +46,7 @@ export default function LoginPage() {
       <div className="login-brand">
         <div className="brand-mark">
           <i>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M2 12h4l2.5-6 3 11 2.5-7h2.5l1.5 3H22" stroke="var(--text-on-accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <BellGlyph size={24} color="var(--text-on-accent)" />
           </i>
           <span style={{ fontSize: 20, fontWeight: 800 }}>{t("appNameMark")}</span>
         </div>

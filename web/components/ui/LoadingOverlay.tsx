@@ -1,5 +1,6 @@
 "use client";
 
+import Logo from "@/components/ui/Logo";
 import { useEffect, useState } from "react";
 import { onProgress } from "@/lib/api/progress";
 
@@ -47,10 +48,7 @@ export default function LoadingOverlay() {
   // firing on every keystroke-triggered fetch would be noise.
   return (
     <div className={`loading-overlay${busy ? " on" : ""}`} aria-hidden>
-      <svg width={44} height={44} viewBox="0 0 40 40">
-        <circle cx="20" cy="20" r="19" fill="#11210D" />
-        <path d="M20 10v20M10 20h20" stroke="#E0AC3F" strokeWidth="5" strokeLinecap="round" />
-      </svg>
+      <Logo size={44} />
       <span><i /></span>
     </div>
   );
