@@ -42,7 +42,8 @@ namespace NewGarasClinical.Domain.Services
                 .Select(u => ((int)u.Id, DoctorDisplayName(u), (string)null)));
 
         public DoctorScheduleDdlResponse GetPaymentMethodDdl() =>
-            ToDdlResponse(_unitOfWork.PaymentMethods.GetAll().Select(x => (x.Id, x.Name, (string)null)));
+            // Cash only (Id 2) — card/Visa payments are no longer offered.
+            ToDdlResponse(_unitOfWork.PaymentMethods.FindAll(x => x.Id == 2).Select(x => (x.Id, x.Name, (string)null)));
 
         public DoctorScheduleDdlResponse GetPatientTypeDdl() =>
             ToDdlResponse(_unitOfWork.PatientTypes.GetAll().Select(x => (x.Id, x.Name, (string)null)));

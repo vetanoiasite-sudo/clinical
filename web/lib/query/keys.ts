@@ -20,6 +20,10 @@ export const qk = {
 
   reservations: {
     all: ["reservations"] as const,
+    /** Serial → patient name for one schedule/day (slot picker). */
+    slotPatients: (params: { doctorScheduleId: string; day: string }) => ["reservations", "slotPatients", params] as const,
+    /** A patient's full visit history (Patients page). */
+    history: (patientId: string) => ["reservations", "history", patientId] as const,
     list: (params: { doctorId?: string; startDate?: string; endDate?: string; doctorScheduleId?: string; serial?: string }) =>
       ["reservations", "list", params] as const,
     /** Already-used serial numbers for a schedule/day — next-free-serial calc. */

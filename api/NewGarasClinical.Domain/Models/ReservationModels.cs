@@ -20,6 +20,15 @@ namespace NewGarasClinical.Domain.Models
         public string PatientTypeID { get; set; }
         public bool Active { get; set; }
         public string ParentID { get; set; }
+
+        // Added for the patient visit history (follow-up): who the patient
+        // saw, in which specialty/room, what kind of visit, and the fee.
+        public string DoctorName { get; set; }
+        public string SpecialtyName { get; set; }
+        public string SpecialtyNameAr { get; set; }
+        public string RoomName { get; set; }
+        public string Type { get; set; }
+        public decimal Amount { get; set; }
     }
 
     /// <summary>POST /Medical/AddMedicalReservation body.</summary>

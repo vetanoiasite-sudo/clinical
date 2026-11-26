@@ -169,6 +169,13 @@ export interface Reservation {
   type: ReservationType;
   active: boolean;
   parentId?: string;
+  /** Visit-history fields (doctor / specialty / room / visit kind / fee). */
+  doctorName?: string;
+  specialtyName?: string;
+  specialtyNameAr?: string;
+  roomName?: string;
+  visitType?: string;
+  amount?: number;
 }
 
 /** `DailyTreasury` (last_medical_daily_treasury_balance_model.dart) — note

@@ -28,6 +28,7 @@ interface ReservationRow {
   ID: string | number; DoctorID?: string | number; DoctorScheduleID?: string | number; Room?: string | number;
   Serial?: number; PatientID?: string | number; PatientName?: string; ReservationDate?: string;
   PatientTypeID?: string | number; Active?: boolean; ParentID?: string | number;
+  DoctorName?: string; SpecialtyName?: string; SpecialtyNameAr?: string; RoomName?: string; Type?: string; Amount?: number;
 }
 function toReservation(r: ReservationRow): Reservation {
   return {
@@ -35,7 +36,9 @@ function toReservation(r: ReservationRow): Reservation {
     roomId: String(r.Room ?? ""), serial: r.Serial ?? 0, patientId: String(r.PatientID ?? ""),
     patientName: r.PatientName ?? "", reservationDate: r.ReservationDate ?? "",
     type: r.PatientTypeID === "1" ? "park" : "normal", active: r.Active ?? true,
-    parentId: r.ParentID != null ? String(r.ParentID) : undefined,
+    parentId: r.ParentID ? String(r.ParentID) : undefined,
+    doctorName: r.DoctorName, specialtyName: r.SpecialtyName, specialtyNameAr: r.SpecialtyNameAr,
+    roomName: r.RoomName, visitType: r.Type, amount: r.Amount,
   };
 }
 

@@ -10,7 +10,7 @@ import { useLocale } from "@/contexts/LocaleContext";
 import { useToast } from "@/contexts/ToastContext";
 import { qk } from "@/lib/query/keys";
 import { getPatientOptions } from "@/lib/services/patients";
-import { usePatientTypes, usePaymentMethods } from "@/lib/query/useDoctorSchedule";
+import { usePatientTypes } from "@/lib/query/useDoctorSchedule";
 import { addReservation, getReservations } from "@/lib/services/reservations";
 import { getPosNumbers, getLastTreasury } from "@/lib/services/treasury";
 import AddPatientDialog from "@/components/reservation/AddPatientDialog";
@@ -54,12 +54,19 @@ export default function AddReservationDialog({ ctx, onClose, onBooked }: { ctx: 
   const [patientName, setPatientName] = useState("");
   const [patientSearch, setPatientSearch] = useState("");
   const [patientTypeId, setPatientTypeId] = useState<string>();
-  const [paymentMethodId, setPaymentMethodId] = useState<string>();
-  const [visaNumber, setVisaNumber] = useState("");
+  // Cash is the only payment method (PaymentMethod Id 2).
+  const paymentMethodId = "2";
   const [amountPaid, setAmountPaid] = useState("");
   const [parentId, setParentId] = useState<string>();
   const [showAddPatient, setShowAddPatient] = useState(false);
   const [error, setError] = useState("");
+
+  // Park = the patient came to the clinic and booked in person;
+  // Normal = booked by phone.
+  const patientTypeLabel = (name: string) =>
+    name === "Park" ? (locale === "ar" ? "حضر وحجز في العيادة" : "Walk-in")
+    : name === "Normal" ? (locale === "ar" ? "حجز بالتليفون" : "Phone booking")
+    : name;
 
   const cost = type === "Consultation" ? ctx.consultationPrice : ctx.examinationPrice;
 
@@ -75,7 +82,6 @@ export default function AddReservationDialog({ ctx, onClose, onBooked }: { ctx: 
     return base;
   }, [patientOptions, patientId, patientName]);
   const { data: patientTypes } = usePatientTypes();
-  const { data: paymentMethods } = usePaymentMethods();
 
   // Consultations follow up on an earlier Examination — the real app's
   // `apiToSelectConsultation()` in add_reservation.dart.
@@ -94,11 +100,13 @@ export default function AddReservationDialog({ ctx, onClose, onBooked }: { ctx: 
     mutationFn: () => addReservation({
       doctorId: ctx.doctorId, serial: ctx.serial, reservationDate: ctx.day, patientId: patientId!,
       patientTypeId: patientTypeId!, doctorScheduleId: ctx.doctorScheduleId, roomId: ctx.roomId,
-      paymentMethodId, cardNumber: paymentMethodId === "1" ? visaNumber : undefined,
+      paymentMethodId,
       parentId: type === "Consultation" ? parentId : undefined, type,
     }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.reservations.all });
+      // The fee just went into the open drawer — refresh the treasury figures.
+      qc.invalidateQueries({ queryKey: qk.treasury.all });
       qc.invalidateQueries({ queryKey: qk.doctorSchedule.all });
       toast(t("reservation.success"), "success");
       onBooked();
@@ -112,15 +120,11 @@ export default function AddReservationDialog({ ctx, onClose, onBooked }: { ctx: 
       setError(t("reservation.treasuryClosed"));
       return;
     }
-    if (!patientId || !patientTypeId || !paymentMethodId) {
+    if (!patientId || !patientTypeId) {
       setError(t("common.completeFields"));
       return;
     }
-    if (paymentMethodId === "1" && !visaNumber.trim()) {
-      setError(t("common.completeFields"));
-      return;
-    }
-    if (paymentMethodId === "2" && (!amountPaid.trim() || (remaining ?? -1) < 0)) {
+    if (!amountPaid.trim() || (remaining ?? -1) < 0) {
       setError(t("common.completeFields"));
       return;
     }
@@ -190,7 +194,7 @@ export default function AddReservationDialog({ ctx, onClose, onBooked }: { ctx: 
           <Field label={t("reservation.patientType")} required>
             <Select value={patientTypeId ?? ""} onChange={(e) => setPatientTypeId(e.target.value || undefined)}>
               <option value="">{t("reservation.selectPatientType")}</option>
-              {(patientTypes ?? []).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+              {(patientTypes ?? []).map((p) => <option key={p.id} value={p.id}>{patientTypeLabel(p.name)}</option>)}
             </Select>
           </Field>
 
@@ -220,24 +224,14 @@ export default function AddReservationDialog({ ctx, onClose, onBooked }: { ctx: 
           )}
 
           <div className="row" style={{ gap: "var(--space-3)" }}>
-            <Field label={t("reservation.paymentMethod")} required style={{ flex: 1 }}>
-              <Select value={paymentMethodId ?? ""} onChange={(e) => { setPaymentMethodId(e.target.value || undefined); setVisaNumber(""); setAmountPaid(""); }}>
-                <option value="">{t("reservation.selectPaymentMethod")}</option>
-                {(paymentMethods ?? []).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-              </Select>
+            <Field label={t("reservation.paymentMethod")} style={{ flex: 1 }}>
+              <Input value={locale === "ar" ? "نقدي (كاش)" : "Cash"} readOnly disabled />
             </Field>
-            {paymentMethodId === "1" && (
-              <Field label={t("reservation.visaNumber")} required style={{ flex: 1 }}>
-                <Input value={visaNumber} onChange={(e) => setVisaNumber(e.target.value)} />
-              </Field>
-            )}
-            {paymentMethodId === "2" && (
-              <Field label={t("reservation.amountPaid")} required style={{ flex: 1 }}>
-                <Input type="number" value={amountPaid} onChange={(e) => setAmountPaid(e.target.value)} />
-              </Field>
-            )}
+            <Field label={t("reservation.amountPaid")} required style={{ flex: 1 }}>
+              <Input type="number" value={amountPaid} onChange={(e) => setAmountPaid(e.target.value)} />
+            </Field>
           </div>
-          {paymentMethodId === "2" && amountPaid.trim() !== "" && remaining !== undefined && (
+          {amountPaid.trim() !== "" && remaining !== undefined && (
             <p style={{ margin: 0, fontSize: 13, color: remaining >= 0 ? "var(--ink-soft)" : "var(--red-700)" }}>
               {t("reservation.remaining")}: {remaining}
             </p>

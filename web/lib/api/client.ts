@@ -77,7 +77,11 @@ function toHeaders(map: HeaderMap): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(map)) {
     if (v === undefined || v === null || v === "") continue;
-    out[k] = String(v);
+    // Browsers refuse non-Latin characters (e.g. Arabic) in HTTP headers, so
+    // an Arabic search term never reached the server. Percent-encode any
+    // non-ASCII value; the API decodes it back (see Program.cs).
+    const str = String(v);
+    out[k] = /[^ -~]/.test(str) ? encodeURIComponent(str) : str;
   }
   return out;
 }

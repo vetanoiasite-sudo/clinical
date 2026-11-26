@@ -27,6 +27,10 @@ export default function TreasuryPage() {
     queryKey: qk.treasury.last(posId),
     queryFn: () => getLastTreasury(posId),
     enabled: posId !== undefined,
+    // Live cash figures: always reload when the page opens or regains focus.
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
   });
   useErrorToast(lastError);
 
@@ -97,6 +101,14 @@ export default function TreasuryPage() {
           <button className="btn-pill btn-pill-brand" onClick={() => setOpening(true)}>{t("treasury.open")}</button>
         )}
       </div>
+
+      {isOpen && last?.creationDate && last.creationDate.slice(0, 10) !== new Date().toLocaleDateString("en-CA") && (
+        <div className="banner-pending" style={{ marginBottom: 22, background: "var(--red-50)", borderColor: "var(--red-500)", color: "var(--red-700)" }}>
+          {locale === "ar"
+            ? `الخزينة الحالية مفتوحة من ${last.creationDate} ولم تُقفل — الأرقام تشمل كل الحجوزات من وقتها. اقفلها وافتح خزينة جديدة لليوم.`
+            : `This treasury has been open since ${last.creationDate} and was never closed — the figures include every booking since then. Close it and open a new one for today.`}
+        </div>
+      )}
 
       {opening && (
         <div style={{ border: "1px solid var(--line)", borderRadius: 12, padding: "20px 24px", background: "var(--surface)", display: "flex", alignItems: "flex-end", gap: 16, flexWrap: "wrap", marginBottom: 22 }}>

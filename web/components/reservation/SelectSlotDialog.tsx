@@ -6,7 +6,7 @@ import Dialog from "@/components/ui/Dialog";
 import { useLocale } from "@/contexts/LocaleContext";
 import { useErrorToast } from "@/lib/query/useErrorToast";
 import { qk } from "@/lib/query/keys";
-import { getReservedSerials } from "@/lib/services/reservations";
+import { getReservedSerials, getReservations } from "@/lib/services/reservations";
 import { localized } from "@/lib/services/doctorSchedule";
 
 export interface SlotContext {
@@ -34,6 +34,18 @@ export default function SelectSlotDialog({ ctx, onClose, onContinue }: { ctx: Sl
     queryFn: () => getReservedSerials({ doctorId: ctx.doctorId, doctorScheduleId: ctx.doctorScheduleId, dayDate: ctx.day }),
   });
   useErrorToast(error);
+
+  // Who holds each booked number, so the picker shows the patient's name
+  // under a taken serial instead of just a greyed-out number.
+  const { data: dayReservations } = useQuery({
+    queryKey: qk.reservations.slotPatients({ doctorScheduleId: ctx.doctorScheduleId, day: ctx.day }),
+    queryFn: () => getReservations({ doctorScheduleId: ctx.doctorScheduleId, startDate: ctx.day, endDate: ctx.day, numberOfItemsPerPage: 500 }),
+  });
+  const nameBySerial = useMemo(() => {
+    const m = new Map<number, string>();
+    for (const r of dayReservations ?? []) if (r.patientName) m.set(r.serial, r.patientName);
+    return m;
+  }, [dayReservations]);
 
   const takenSet = useMemo(() => new Set(reserved ?? []), [reserved]);
   const baseTotal = Math.max(ctx.capacity, ...(reserved ?? []), ctx.holdQuantity, 1);
@@ -76,23 +88,32 @@ export default function SelectSlotDialog({ ctx, onClose, onContinue }: { ctx: Sl
       {isLoading ? (
         <p style={{ color: "var(--ink-soft)" }}>{t("common.loading")}</p>
       ) : (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          {serials.map((s) => (
-            <button
-              key={s.n} type="button" disabled={s.booked}
-              aria-label={s.booked ? `${locale === "ar" ? "محجوز" : "Booked"} ${s.n}` : `${s.n}`}
-              onClick={() => setSelected(s.n)}
-              style={{
-                width: 48, height: 48, borderRadius: 12, fontSize: 15, fontWeight: 600,
-                display: "flex", alignItems: "center", justifyContent: "center", cursor: s.booked ? "not-allowed" : "pointer",
-                background: s.booked ? "#EFF1F1" : selected === s.n ? "var(--primary)" : "#FFFFFF",
-                color: s.booked ? "#A3ACAB" : selected === s.n ? "#FFFFFF" : "var(--primary)",
-                border: s.booked ? "none" : selected === s.n ? "none" : "1.5px solid var(--primary)",
-              }}
-            >
-              {s.n}
-            </button>
-          ))}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" }}>
+          {serials.map((s) => {
+            const holder = s.booked ? nameBySerial.get(s.n) : undefined;
+            return (
+              <button
+                key={s.n} type="button" disabled={s.booked}
+                aria-label={s.booked ? `${locale === "ar" ? "محجوز" : "Booked"} ${s.n}${holder ? ` — ${holder}` : ""}` : `${s.n}`}
+                title={holder}
+                onClick={() => setSelected(s.n)}
+                style={{
+                  minWidth: 48, maxWidth: 120, height: holder ? 62 : 48, padding: holder ? "6px 8px" : 0, borderRadius: 12, fontSize: 15, fontWeight: 600,
+                  display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 3, cursor: s.booked ? "not-allowed" : "pointer",
+                  background: s.booked ? "#EFF1F1" : selected === s.n ? "var(--primary)" : "#FFFFFF",
+                  color: s.booked ? "#A3ACAB" : selected === s.n ? "#FFFFFF" : "var(--primary)",
+                  border: s.booked ? "none" : selected === s.n ? "none" : "1.5px solid var(--primary)",
+                }}
+              >
+                <span>{s.n}</span>
+                {holder && (
+                  <span style={{ fontSize: 11, fontWeight: 500, color: "var(--ink-soft)", maxWidth: 104, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    {holder}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
       )}
     </Dialog>

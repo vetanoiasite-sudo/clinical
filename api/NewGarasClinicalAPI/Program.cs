@@ -74,7 +74,52 @@ Directory.CreateDirectory(Path.Combine(webRoot, "exports"));
 
 var app = builder.Build();
 
+// Schema top-up: the database is restored from a .bak and migrations are not
+// run automatically, so make sure MedicalReservations.CreationDate exists in
+// every tenant database (same SQL as migration AddReservationCreationDate).
+{
+    var connectionStrings = app.Configuration.GetSection("TenantSettings:Tenants").GetChildren()
+        .Select(t => t["ConnectionString"])
+        .Append(app.Configuration["TenantSettings:Defaults:ConnectionString"])
+        .Where(cs => !string.IsNullOrWhiteSpace(cs))
+        .Distinct();
+    foreach (var cs in connectionStrings)
+    {
+        try
+        {
+            using var conn = new Microsoft.Data.SqlClient.SqlConnection(cs);
+            conn.Open();
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText =
+                "IF COL_LENGTH('MedicalReservations', 'CreationDate') IS NULL " +
+                "ALTER TABLE [MedicalReservations] ADD [CreationDate] datetime2 NULL;";
+            cmd.ExecuteNonQuery();
+        }
+        catch (Exception ex)
+        {
+            app.Logger.LogError(ex, "Could not add MedicalReservations.CreationDate");
+        }
+    }
+}
+
 app.UseCors();
+
+// Free-text header filters (search boxes) arrive percent-encoded from the web
+// client when they contain non-ASCII characters such as Arabic — decode them
+// back before model binding reads them.
+var encodedTextHeaders = new[] { "SearchKey", "ClientName" };
+app.Use(async (ctx, next) =>
+{
+    foreach (var name in encodedTextHeaders)
+    {
+        if (ctx.Request.Headers.TryGetValue(name, out var raw) && raw.ToString().Contains('%'))
+        {
+            try { ctx.Request.Headers[name] = Uri.UnescapeDataString(raw.ToString()); }
+            catch { /* leave the value as sent */ }
+        }
+    }
+    await next();
+});
 app.UseStaticFiles();
 app.UseSwagger();
 app.UseSwaggerUI(options =>

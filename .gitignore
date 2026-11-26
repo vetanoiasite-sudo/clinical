@@ -17,3 +17,6 @@ api/NewGarasClinicalAPI/wwwroot/exports/*
 # OS / editor
 .DS_Store
 *.swp
+
+# safety copies taken by database/restore-db.ps1 before overwriting
+database/backups/

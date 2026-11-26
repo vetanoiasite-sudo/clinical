@@ -56,8 +56,17 @@ namespace NewGarasClinical.Domain.Services
                     rows = rows.Where(r => scheduleIds.Contains(r.DoctorScheduleId));
                 }
 
+                var rowList = rows.ToList();
+                var schedIds = rowList.Select(r => r.DoctorScheduleId).Distinct().ToList();
+                var schedules = _unitOfWork.DoctorSchedules.FindAll(s => schedIds.Contains(s.Id)).ToDictionary(s => s.Id);
+                var doctorIds = rowList.Select(r => r.DoctorId).Distinct().ToList();
+                var doctorNames = _unitOfWork.Users.FindAll(u => doctorIds.Contains(u.Id))
+                    .ToDictionary(u => u.Id, u => $"{u.FirstName} {u.LastName}".Trim());
+                var roomNames = _unitOfWork.Rooms.GetAll().ToDictionary(x => x.Id, x => x.Name);
+                var specialties = _unitOfWork.Specialities.GetAll().ToDictionary(x => x.Id);
+
                 response.Result = true;
-                response.Data.MedicalReservationList = rows.Select(r => new ReservationRowVM
+                response.Data.MedicalReservationList = rowList.Select(r => new ReservationRowVM
                 {
                     ID = r.Id.ToString(),
                     DoctorID = r.DoctorId.ToString(),
@@ -70,6 +79,16 @@ namespace NewGarasClinical.Domain.Services
                     PatientTypeID = r.PatientTypeId?.ToString() ?? "",
                     Active = r.Active,
                     ParentID = r.ParentId?.ToString() ?? "",
+                    DoctorName = doctorNames.TryGetValue(r.DoctorId, out var dn) ? dn : "",
+                    RoomName = roomNames.TryGetValue(r.RoomId, out var rn) ? rn : "",
+                    SpecialtyName = schedules.TryGetValue(r.DoctorScheduleId, out var sc) && sc.SpecialityId.HasValue
+                        && specialties.TryGetValue(sc.SpecialityId.Value, out var sp) ? sp.Name : "",
+                    SpecialtyNameAr = schedules.TryGetValue(r.DoctorScheduleId, out var sc3) && sc3.SpecialityId.HasValue
+                        && specialties.TryGetValue(sc3.SpecialityId.Value, out var spAr) ? spAr.NameAr : "",
+                    Type = r.Type ?? "",
+                    Amount = schedules.TryGetValue(r.DoctorScheduleId, out var sc2)
+                        ? (r.Type == "Consultation" ? sc2.ConsultationPrice : r.Type == "Examination" ? sc2.ExaminationPrice : 0)
+                        : 0,
                 }).ToList();
 
                 response.PaginationHeader = new PaginationHeader
@@ -124,6 +143,11 @@ namespace NewGarasClinical.Domain.Services
                     response.Errors.Add(new Error { ErrorCode = "Err10", ErrorMSG = "Patient not found" });
                     return response;
                 }
+
+                // Cash is the only accepted payment method (PaymentMethod Id 2):
+                // every booking is recorded as cash regardless of what was sent.
+                request.PaymentMethodId = 2;
+                request.CardNumber = null;
 
                 var ticketCount = numberOfTickets.GetValueOrDefault() > 0 ? numberOfTickets.Value : 1;
                 // Same free-serial-picking rule the real app uses: keep the
@@ -189,6 +213,7 @@ namespace NewGarasClinical.Domain.Services
                         CardNumber = request.CardNumber,
                         ParentId = request.ParentID,
                         Type = request.Type,
+                        CreationDate = DateTime.Now,
                     };
                     _unitOfWork.MedicalReservations.Add(reservation);
                     _unitOfWork.Complete();

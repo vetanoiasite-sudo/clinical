@@ -72,7 +72,9 @@ namespace NewGarasClinical.Domain.Services
 
         public DoctorScheduleDdlResponse GetClientList(string searchKey, string clientType)
         {
-            var patients = _unitOfWork.Patients.FindAll(p => !p.IsDeleted && (string.IsNullOrEmpty(searchKey) || p.ClientName.Contains(searchKey)));
+            searchKey = searchKey?.Trim();
+            var patients = _unitOfWork.Patients.FindAll(p => !p.IsDeleted && (string.IsNullOrEmpty(searchKey)
+                || p.ClientName.Contains(searchKey) || (p.ClientMobile != null && p.ClientMobile.Contains(searchKey))));
             return new DoctorScheduleDdlResponse
             {
                 Result = true,

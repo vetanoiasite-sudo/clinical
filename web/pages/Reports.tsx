@@ -8,7 +8,9 @@ import { useToast } from "@/contexts/ToastContext";
 import { can } from "@/lib/types";
 import { useErrorToast } from "@/lib/query/useErrorToast";
 import { qk } from "@/lib/query/keys";
-import { getReportOrders, exportOrdersExcel, exportOrdersPdf } from "@/lib/services/reports";
+import { getReportOrders, exportOrdersExcel } from "@/lib/services/reports";
+import { writePrintableReport } from "@/lib/printReport";
+import { saveBlob } from "@/lib/download";
 import { Badge } from "@/components/ui/Badge";
 import DatePicker from "@/components/ui/DatePicker";
 
@@ -46,16 +48,33 @@ export default function ReportsPage() {
     // returned a URL) is exactly the pattern browsers' popup blockers treat
     // as untrusted and silently block, since the user-gesture context is
     // gone by then. Point it at the real URL once the fetch resolves instead.
-    const win = window.open("", "_blank", "noopener,noreferrer");
+    // Bug fixed here: this used window.open(..., "noopener,noreferrer"),
+    // which per spec returns null — the page never had a handle to the new
+    // tab, so even a successful export fell through to the "no data" toast.
+    // No pop-up at all now (pop-up blockers can't interfere): XLS downloads
+    // directly, PDF prints from a hidden frame on this page.
     setExporting(kind);
     try {
-      const url = kind === "xls"
-        ? await exportOrdersExcel({ from: fromDate, to: toDate, userId: exportUserId })
-        : await exportOrdersPdf({ fromDate, toDate, userId: exportUserId });
-      if (url && win) win.location.href = url;
-      else { win?.close(); toast(t("empty.generic"), "error"); }
+      if (kind === "xls") {
+        const url = await exportOrdersExcel({ from: fromDate, to: toDate, userId: exportUserId });
+        if (!url) throw new Error(t("empty.generic"));
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(t("empty.generic"));
+        saveBlob(await res.blob(), `reservations-${fromDate}_${toDate}.xlsx`);
+      } else {
+        // PDF is built in the browser (print → Save as PDF) so Arabic names
+        // render correctly — the server's PDF writer has no Arabic font.
+        const rows = await getReportOrders({
+          creatorId: exportUserId, from: fromDate, to: toDate, currentPage: 1, numberOfItemsPerPage: 100000,
+        });
+        const frame = document.createElement("iframe");
+        frame.setAttribute("aria-hidden", "true");
+        frame.style.cssText = "position:fixed;width:0;height:0;border:0;right:0;bottom:0;";
+        document.body.appendChild(frame);
+        writePrintableReport(frame.contentWindow!, { rows, from: fromDate, to: toDate, locale: locale === "ar" ? "ar" : "en", currency: t("common.currency") });
+        setTimeout(() => frame.remove(), 60_000);
+      }
     } catch (err) {
-      win?.close();
       toast(err instanceof Error ? err.message : t("empty.generic"), "error");
     } finally {
       setExporting(null);

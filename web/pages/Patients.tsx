@@ -9,6 +9,7 @@ import { qk } from "@/lib/query/keys";
 import { getPatientList, deletePatient, type PatientRecord } from "@/lib/services/patients";
 import AddPatientDialog from "@/components/reservation/AddPatientDialog";
 import EditPatientDialog from "@/components/reservation/EditPatientDialog";
+import PatientHistoryDialog from "@/components/reservation/PatientHistoryDialog";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 
 /** Patients — list/search/edit/delete for registered patient records.
@@ -25,6 +26,7 @@ export default function PatientsPage() {
   const [showAdd, setShowAdd] = useState(false);
   const [editing, setEditing] = useState<PatientRecord | undefined>(undefined);
   const [deleting, setDeleting] = useState<PatientRecord | undefined>(undefined);
+  const [history, setHistory] = useState<PatientRecord | undefined>(undefined);
 
   const { data: patients, isLoading, error } = useQuery({
     queryKey: qk.patients.list(search || undefined),
@@ -71,6 +73,9 @@ export default function PatientsPage() {
               <div style={{ padding: "14px 16px", fontSize: 13, borderBottom: "1px solid var(--line)" }}>{p.email || "—"}</div>
               <div style={{ padding: "14px 16px", fontSize: 13, borderBottom: "1px solid var(--line)" }}>{p.nationalityName || "—"}</div>
               <div style={{ padding: "10px 16px", borderBottom: "1px solid var(--line)", display: "flex", gap: 6 }}>
+                <button className="icon-btn" title={locale === "ar" ? "سجل الزيارات" : "Visit history"} aria-label={`${locale === "ar" ? "سجل الزيارات" : "Visit history"} ${p.clientName}`} onClick={() => setHistory(p)}>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5v2.6h2.6M8 5v3.2l2.2 1.4" stroke="#1F5446" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </button>
                 <button className="icon-btn" aria-label={`${t("action.edit")} ${p.clientName}`} onClick={() => setEditing(p)}>
                   <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M11 2.5l2.5 2.5L5 13.5H2.5V11L11 2.5z" stroke="#5B6B68" strokeWidth="1.4" strokeLinejoin="round" /></svg>
                 </button>
@@ -89,6 +94,7 @@ export default function PatientsPage() {
           onCreated={() => { qc.invalidateQueries({ queryKey: qk.patients.all }); setShowAdd(false); }}
         />
       )}
+      {history && <PatientHistoryDialog patient={history} onClose={() => setHistory(undefined)} />}
       {editing && <EditPatientDialog patient={editing} onClose={() => setEditing(undefined)} />}
       {deleting && (
         <ConfirmDialog

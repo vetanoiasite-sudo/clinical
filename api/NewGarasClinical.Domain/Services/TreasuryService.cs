@@ -28,16 +28,38 @@ namespace NewGarasClinical.Domain.Services
             };
         }
 
+        /// <summary>For a booking made before booking times were recorded
+        /// (CreationDate null): the drawer that owns it is the LATEST one opened
+        /// on or before its visit day and still open at some point that day —
+        /// so each old booking lands in exactly one drawer, never two.</summary>
+        private static long? LegacyOwner(DateTime day, List<DailyTreasury> treasuries)
+        {
+            return treasuries
+                .Where(x => x.CreationDate.Date <= day && (x.ClosingDate ?? DateTime.Now).Date >= day)
+                .OrderByDescending(x => x.CreationDate)
+                .Select(x => (long?)x.Id)
+                .FirstOrDefault();
+        }
+
         private TreasuryRowVM ToRow(DailyTreasury t, Dictionary<int, string> posNames, Dictionary<long, string> userNames,
-            List<MedicalReservation> allReservations, Dictionary<long, DoctorSchedule> schedulesById)
+            List<MedicalReservation> allReservations, Dictionary<long, DoctorSchedule> schedulesById, List<DailyTreasury> allTreasuries)
         {
             var periodEnd = t.ClosingDate ?? DateTime.Now;
             // Bug fixed here: a cancelled reservation (Active=false) was
             // still counted toward the register's expected total — cancelling
             // a booking never reduced what the treasury thought it should
             // have collected.
+            // A fee belongs to the drawer that was open when the booking was
+            // made (cash is taken at booking time) — NOT to the visit's date.
+            // Matching on ReservationDate missed same-day bookings (stored at
+            // midnight, before the opening time), and matching by calendar day
+            // counted bookings made before the drawer opened, bookings counted
+            // twice across two drawers on the same day, and old/demo bookings.
             var reservationAmount = allReservations
-                .Where(r => r.Active && r.ReservationDate >= t.CreationDate && r.ReservationDate <= periodEnd)
+                .Where(r => r.Active && (r.CreationDate.HasValue
+                    ? r.CreationDate.Value >= t.CreationDate && r.CreationDate.Value <= periodEnd
+                    // Older bookings with no recorded time: count by visit day.
+                    : LegacyOwner(r.ReservationDate.Date, allTreasuries) == t.Id))
                 .Sum(r => AmountOf(r, schedulesById));
             var totalReceipts = (t.OpeningBalance ?? 0) + reservationAmount;
 
@@ -148,7 +170,7 @@ namespace NewGarasClinical.Domain.Services
                     .FirstOrDefault();
 
                 response.Result = true;
-                response.Data = last == null ? null : ToRow(last, PosNames(), UserNames(), AllReservations(), SchedulesById());
+                response.Data = last == null ? null : ToRow(last, PosNames(), UserNames(), AllReservations(), SchedulesById(), AllTreasuries());
                 return response;
             }
             catch (Exception ex)
@@ -172,9 +194,10 @@ namespace NewGarasClinical.Domain.Services
                 var userNames = UserNames();
                 var reservations = AllReservations();
                 var schedulesById = SchedulesById();
+                var treasuries = AllTreasuries();
 
                 response.Result = true;
-                response.Data = paged.Select(t => ToRow(t, posNames, userNames, reservations, schedulesById)).ToList();
+                response.Data = paged.Select(t => ToRow(t, posNames, userNames, reservations, schedulesById, treasuries)).ToList();
                 response.PaginationHeader = new PaginationHeader
                 {
                     CurrentPage = paged.CurrentPage,
@@ -236,6 +259,7 @@ namespace NewGarasClinical.Domain.Services
         private Dictionary<int, string> PosNames() => _unitOfWork.PosNumbers.GetAll().ToDictionary(p => p.Id, p => p.Number);
         private Dictionary<long, string> UserNames() => _unitOfWork.Users.GetAll().ToDictionary(u => u.Id, u => $"{u.FirstName} {u.LastName}".Trim());
         private List<MedicalReservation> AllReservations() => _unitOfWork.MedicalReservations.GetAll().ToList();
+        private List<DailyTreasury> AllTreasuries() => _unitOfWork.DailyTreasuries.GetAll().ToList();
         private Dictionary<long, DoctorSchedule> SchedulesById() => _unitOfWork.DoctorSchedules.GetAll().ToDictionary(s => s.Id, s => s);
 
         private static T Fail<T>(T response, Exception ex) where T : BaseResponse

@@ -15,6 +15,11 @@ namespace NewGarasClinical.Infrastructure.Entities
         public int? PaymentMethodId { get; set; }
         public string CardNumber { get; set; }
 
+        /// <summary>The moment the booking was made (and the cash fee taken).
+        /// The daily treasury counts a booking in the drawer that was open at
+        /// this time. Null for bookings made before this column existed.</summary>
+        public DateTime? CreationDate { get; set; }
+
         /// <summary>"Examination" | "Consultation" | "Addons" | "Return" — see
         /// MedicalReservationType in the web frontend's reservations.ts.</summary>
         public string Type { get; set; }

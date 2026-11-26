@@ -115,7 +115,30 @@ export default function DatePicker({
               onClick={() => setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1))}>
               <IconChevronDown style={{ width: 14, height: 14, transform: "rotate(90deg)" }} />
             </button>
-            <span className="date-nav-label">{months[viewDate.getMonth()]} {viewDate.getFullYear()}</span>
+            {/* Month + year jump selects — without these, reaching a birth
+                date decades back meant clicking "previous month" hundreds
+                of times, which made editing a patient's birth date
+                effectively impossible. */}
+            <span className="date-nav-label" style={{ display: "flex", gap: 6, alignItems: "center" }}>
+              <select
+                aria-label={locale === "ar" ? "الشهر" : "Month"}
+                value={viewDate.getMonth()}
+                onChange={(e) => setViewDate(new Date(viewDate.getFullYear(), Number(e.target.value), 1))}
+                style={{ border: "1px solid var(--line)", borderRadius: 8, padding: "3px 6px", fontSize: 13, background: "#FFFFFF", fontFamily: "inherit" }}
+              >
+                {months.map((m, i) => <option key={i} value={i}>{m}</option>)}
+              </select>
+              <select
+                aria-label={locale === "ar" ? "السنة" : "Year"}
+                value={viewDate.getFullYear()}
+                onChange={(e) => setViewDate(new Date(Number(e.target.value), viewDate.getMonth(), 1))}
+                style={{ border: "1px solid var(--line)", borderRadius: 8, padding: "3px 6px", fontSize: 13, background: "#FFFFFF", fontFamily: "inherit" }}
+              >
+                {Array.from({ length: today.getFullYear() + 5 - 1920 + 1 }, (_, i) => today.getFullYear() + 5 - i).map((y) => (
+                  <option key={y} value={y}>{y}</option>
+                ))}
+              </select>
+            </span>
             <button type="button" className="icon-btn" aria-label={locale === "ar" ? "الشهر التالي" : "Next month"}
               onClick={() => setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1))}>
               <IconChevronDown style={{ width: 14, height: 14, transform: "rotate(-90deg)" }} />
