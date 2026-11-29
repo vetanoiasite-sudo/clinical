@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BellGlyph } from "@/components/ui/Logo";
+import Logo from "@/components/ui/Logo";
 import { useNavigate } from "react-router-dom";
 import { useLocale } from "@/contexts/LocaleContext";
 import { useAuth } from "@/contexts/AuthContext";
@@ -45,10 +45,10 @@ export default function LoginPage() {
     <div className="login-wrap">
       <div className="login-brand">
         <div className="brand-mark">
-          <i>
-            <BellGlyph size={24} color="var(--text-on-accent)" />
-          </i>
-          <span style={{ fontSize: 20, fontWeight: 800 }}>{t("appNameMark")}</span>
+          <span dir="ltr" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <span className="brand-font" style={{ fontSize: 26 }}>{t("appName")}</span>
+            <Logo size={40} />
+          </span>
         </div>
 
         <div>

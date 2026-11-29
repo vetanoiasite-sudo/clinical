@@ -454,6 +454,9 @@ tr.row-detail td { background: var(--bg-subtle); padding: 0; }
 .sidebar-brand .logo { display: none; }
 .wordmark { font-size: 18px; font-weight: 800; color: var(--nav-wordmark); white-space: nowrap; }
 .wordmark b { font-weight: 800; }
+/* VETANOIA Solutions name — matches the brand artwork: Candara Bold (Windows),
+   Optima (Apple devices), Philosopher Bold from Google Fonts elsewhere. */
+.brand-font { font-family: Candara, Optima, "Philosopher", "Segoe UI", sans-serif; font-weight: 700; letter-spacing: .01em; }
 .wordmark > span { color: var(--nav-wordmark-dot); font-weight: 800; }
 .sidebar-nav { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
 .nav-item {

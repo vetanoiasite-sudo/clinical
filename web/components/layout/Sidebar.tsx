@@ -101,9 +101,9 @@ export default function Sidebar({ open = false, onClose }: { open?: boolean; onC
   return (
     <aside className={`sidebar${open ? " open" : ""}`} aria-label={t("appName")}>
       <div className="sidebar-brand">
-        <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <Logo size={32} />
-          <span className="wordmark">{t("appNameMark")}<span>.</span></span>
+        <span dir="ltr" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <span className="wordmark brand-font" style={{ fontSize: 18, fontWeight: 700 }}>{t("appName")}</span>
+          <Logo size={28} />
         </span>
         <button className="icon-btn sidebar-close" aria-label={t("action.close")} onClick={onClose}>
           <IconX />

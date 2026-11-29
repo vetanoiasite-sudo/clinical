@@ -18,9 +18,9 @@ export function dir(locale: Locale): "rtl" | "ltr" {
 type Dict = Record<string, string>;
 
 const ar: Dict = {
-  appName: "جرس كلينيكال",
-  appNameMark: "جرس",
-  appNameSuffix: "كلينيكال",
+  appName: "VETANOIA Solutions",
+  appNameMark: "VETANOIA",
+  appNameSuffix: "Solutions",
   appTagline: "نظام إدارة العيادات والحجوزات",
 
   // nav
@@ -314,9 +314,9 @@ const ar: Dict = {
 };
 
 const en: Dict = {
-  appName: "Garas Clinical",
-  appNameMark: "Garas",
-  appNameSuffix: "Clinical",
+  appName: "VETANOIA Solutions",
+  appNameMark: "VETANOIA",
+  appNameSuffix: "Solutions",
   appTagline: "Clinic & Reservation Management",
 
   "nav.dashboard": "Clinics Dashboard",
